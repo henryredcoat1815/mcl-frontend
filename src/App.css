@@ -430,3 +430,100 @@ body, p, span, h1, h2, h3, h4, h5, h6 {
   padding: 30px;
   gap: 6px;
 }
+
+/* Verificación de código */
+.verify-icon-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #dcfce7;
+  color: #166534;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.verify-centered {
+  text-align: center;
+}
+
+.otp-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.otp-input {
+  width: 100%;
+  height: 48px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #111827;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.otp-input.filled,
+.otp-input:focus {
+  border-color: #166534;
+  box-shadow: 0 0 0 2px rgba(22, 101, 52, 0.12);
+}
+
+.resend-timer-text {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.resend-timer-text strong {
+  color: #111827;
+}
+
+
+/* Campos de contraseña con botón de visibilidad y utilidades de autenticación */
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrapper input {
+  padding-right: 40px;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #166534;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.password-toggle-btn:hover {
+  opacity: 0.8;
+}
+
+.link-green {
+  cursor: pointer;
+}
+
+.auth-error-msg {
+  color: #b91c1c;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.nav-logo-container {
+  cursor: pointer;
+}

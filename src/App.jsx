@@ -1,45 +1,109 @@
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './components/Home';
 import Login from './components/Login';
 import Register from './components/Register';
 import Generator from './components/Generator';
+import ForgotPassword from './components/ForgotPassword';
+import VerifyCode from './components/VerifyCode';
+import ResetPassword from './components/ResetPassword';
 import './App.css';
 
-export default function App() {
-  const [currentView, setCurrentView] = useState('home');
-  //import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+function MainLayout({ children }) {
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   return (
     <div className="app-layout">
-      <Navbar onNavigate={setCurrentView} />
-
-      <main className="main-content">
-        {currentView === 'home' && <Home onNavigate={setCurrentView} />}
-        {currentView === 'login' && (
-          <Login 
-            onSwitchToRegister={() => setCurrentView('register')} 
-            onLoginSuccess={() => setCurrentView('management')} 
-          />
-        )}
-        {currentView === 'register' && (
-          <Register 
-            onSwitchToLogin={() => setCurrentView('login')} 
-          />
-        )}
-        {currentView === 'management' && (
-          <div style={{ textAlign: 'center', padding: '50px' }}>
-            <h2>Vista de Gestión de Etiquetas (Próximamente)</h2>
-          </div>
-        )}
-        {currentView === 'generator' && (
-          <Generator 
-            onSwitchToLogin={() => setCurrentView('generator')} 
-          />
-        )}
-      </main>
-
+      <Navbar />
+      <main className="main-content">{children}</main>
       <Footer />
     </div>
+  );
+}
+
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <MainLayout>
+            <Home />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/login"
+        element={
+          <MainLayout>
+            <Login />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/register"
+        element={
+          <MainLayout>
+            <Register />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/generator"
+        element={
+          <MainLayout>
+            <Generator />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/management"
+        element={
+          <MainLayout>
+            <div style={{ textAlign: 'center', padding: '50px', color: '#111827' }}>
+              <h2>Vista de Gestión de Etiquetas (Próximamente)</h2>
+            </div>
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/forgot-password"
+        element={
+          <MainLayout>
+            <ForgotPassword />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/verify-code"
+        element={
+          <MainLayout>
+            <VerifyCode />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/reset-password"
+        element={
+          <MainLayout>
+            <ResetPassword />
+          </MainLayout>
+        }
+      />
+    </Routes>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <AppRoutes />
+    </Router>
   );
 }

@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { PasswordToggleIcon } from './PasswordToggleIcon';
 
-export default function Register({ onSwitchToLogin }) {
+export default function Register() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
     // Lógica de registro para la BD
-    onSwitchToLogin();
+    navigate('/login');
   };
 
   return (
@@ -25,35 +29,45 @@ export default function Register({ onSwitchToLogin }) {
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label>Nombre completo</label>
-            <input 
-              type="text" 
-              placeholder="Ingresa tu nombre completo" 
-              value={fullName} 
+            <input
+              type="text"
+              placeholder="Ingresa tu nombre completo"
+              value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              required 
+              required
             />
           </div>
 
           <div className="form-group">
             <label>Correo electrónico</label>
-            <input 
-              type="email" 
-              placeholder="nombre@ejemplo.com" 
-              value={email} 
+            <input
+              type="email"
+              placeholder="nombre@ejemplo.com"
+              value={email}
               onChange={(e) => setEmail(e.target.value)}
-              required 
+              required
             />
           </div>
 
           <div className="form-group">
             <label>Contraseña</label>
-            <input 
-              type="password" 
-              placeholder="Crea una contraseña" 
-              value={password} 
-              onChange={(e) => setPassword(e.target.value)}
-              required 
-            />
+            <div className="password-input-wrapper">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Crea una contraseña"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                className="password-toggle-btn"
+              >
+                <PasswordToggleIcon visible={showPassword} />
+              </button>
+            </div>
             <small className="form-hint">Usa al menos 8 caracteres.</small>
           </div>
 
@@ -63,11 +77,13 @@ export default function Register({ onSwitchToLogin }) {
             </label>
           </div>
 
-          <button type="submit" className="btn-success">Crear cuenta</button>
+          <button type="submit" className="btn-success">
+            Crear cuenta
+          </button>
         </form>
 
         <div className="auth-footer-links">
-          <p onClick={onSwitchToLogin} className="link-text-action">
+          <p onClick={() => navigate('/login')} className="link-text-action">
             ¿Ya tienes una cuenta? Ingresar
           </p>
         </div>
