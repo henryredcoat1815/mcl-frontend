@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const CODE_LENGTH = 6;
-const INITIAL_SECONDS = 1 * 60; // 5 minutos = 300 segundos
+const INITIAL_SECONDS = 5 * 60; // 5 minutos = 300 segundos
 
 export default function VerifyCode() {
   const [digits, setDigits] = useState(Array(CODE_LENGTH).fill(""));
