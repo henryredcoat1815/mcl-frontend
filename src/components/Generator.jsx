@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Pictogramas, Rombo } from "./Pictogram";
+import apiManager from "../utils/ApiManager";
 
 const DATOS_INICIALES = {
   // comunes
@@ -34,12 +35,40 @@ export default function Generator() {
   const handleChange = (campo, valor) =>
     setDatos((prev) => ({ ...prev, [campo]: valor }));
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const payload = { tipo, ...datos };
-    console.log(payload);
-    //cosas de backend
-  };
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  const esReactivo = tipo === "reactivo";
+  const endpoint = esReactivo
+    ? "etiquetas/reactivos/"
+    : "etiquetas/soluciones/";
+
+  const payload = esReactivo
+    ? {
+        nombre_reactivo: datos.name,
+        fecha_caducidad: datos.date2,
+        concentracion: datos.concentracion,
+        responsable: datos.responsable,
+        num_cas: datos.numeroKas,
+        pictogramas: datos.mostrarPictogramas ? datos.pictogramas : [],
+      }
+    : {
+        nombre_sol: datos.name,
+        fecha_caducidad: datos.date2,
+        concentracion: datos.concentracion,
+        responsable: datos.responsable,
+        sustancias: datos.sustUtil,
+        recomendaciones: datos.recomendacion,
+        pictogramas: datos.mostrarPictogramas ? datos.pictogramas : [],
+      };
+
+  try {
+    const respuesta = await apiManager.post(endpoint, payload);
+    console.log("Etiqueta guardada:", respuesta.data);
+  } catch (error) {
+    console.error("No se pudo guardar la etiqueta:", error.response?.data ?? error.message);
+  }
+};
 
   return (
     <div className="auth-wrapper">
