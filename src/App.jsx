@@ -9,7 +9,7 @@ import './App.css';
 
 export default function App() {
   const [currentView, setCurrentView] = useState('home');
-
+  //import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
   return (
     <div className="app-layout">
       <Navbar onNavigate={setCurrentView} />
