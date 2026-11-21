@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import Home from './components/Home';
 import Login from './components/Login';
 import Register from './components/Register';
+import Generator from './components/Generator';
 import './App.css';
 
 export default function App() {
@@ -30,6 +31,11 @@ export default function App() {
           <div style={{ textAlign: 'center', padding: '50px' }}>
             <h2>Vista de Gestión de Etiquetas (Próximamente)</h2>
           </div>
+        )}
+        {currentView === 'generator' && (
+          <Generator 
+            onSwitchToLogin={() => setCurrentView('generator')} 
+          />
         )}
       </main>
 

@@ -280,3 +280,153 @@ body, p, span, h1, h2, h3, h4, h5, h6 {
 .footer-links a:hover {
   color: #166534;
 }
+
+/*Style de Generator*/
+
+.element-content input:not([type="checkbox"]),
+.element-content select {
+  width: 30%;
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  margin-right: 3%;
+  font-size: 15px;
+}
+.element-content label,
+.rombo-content label{
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.element-content input[type="checkbox"],
+.risk-esp input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+  cursor: pointer;
+  accent-color: #166534;
+  border: 1px solid #d1d5db;;
+}
+
+.concentracion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.element-content,
+.selector {
+  box-sizing: border-box; 
+  width: 980px;
+  margin: 20px auto;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.element-content {
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+}
+
+.selector {
+  height: 60px;
+  padding: 6px;
+  display: flex;
+  gap: 10px;
+}
+
+.selector button {
+  flex: 1;
+  height: 100%;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.selector button.selected {
+  background-color: #425C38;
+  color: white;
+}
+
+.btn-save{
+  width: 250px;
+  height: 40px;
+  background-color: #425C38;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+/* PICTOGRAMAS */
+.img-picto {
+  width:100%;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+.img-picto.selected {
+  opacity: 1;
+}
+.picto-content {
+  width: 100%;
+  margin: 10px 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.picto-item {
+  width: 120px;
+  margin: 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ROMBO */
+.rombo-content {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+}
+.rombo {
+  width: 29%;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rombo img {
+  max-width: 100%;
+}
+.rombo input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 15px;
+}
+.risk-esp {
+  width: 30%;
+  min-width: 200px;
+  box-sizing: border-box;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  gap: 6px;
+}
