@@ -1,0 +1,106 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Sidebar from "./Sidebar";
+
+//datos de prueba
+const MOCK_DATA = [
+  { id: 1, nombre: "Acetona", cantidad: 3, tipo: "solucion" },
+  { id: 2, nombre: "Alcohol", cantidad: 2, tipo: "solucion" },
+  { id: 3, nombre: "Ácido Clorhídrico", cantidad: 4, tipo: "solucion" },
+  { id: 4, nombre: "Hidróxido de Sodio", cantidad: 5, tipo: "reactivo" },
+];
+
+export default function Dashboard() {
+  const navigate = useNavigate();
+  const [tipo, setTipo] = useState("solucion");
+  const [search, setSearch] = useState("");
+  const [selectedIds, setSelectedIds] = useState([]);
+
+  const filtrados = MOCK_DATA.filter(
+    (item) =>
+      item.tipo === tipo &&
+      item.nombre.toLowerCase().includes(search.toLowerCase()),
+  );
+
+  const toggleSelect = (id) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
+  return (
+    <div className="page-with-sidebar">
+      <Sidebar />
+
+      <div className="auth-wrapped">
+        <div className="auth-card-faded-title">
+          <h2>Gestión de etiquetas</h2>
+        </div>
+
+        <input
+          type="text"
+          className="search-bar"
+          placeholder="Buscar reactivos/soluciones"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+        <div className="selector">
+          <button
+            type="button"
+            className={tipo === "reactivo" ? "selected" : ""}
+            onClick={() => setTipo("reactivo")}
+          >
+            Reactivos
+          </button>
+          <button
+            type="button"
+            className={tipo === "solucion" ? "selected" : ""}
+            onClick={() => setTipo("solucion")}
+          >
+            Soluciones
+          </button>
+        </div>
+
+        <div className="cards-container">
+          {filtrados.map((item) => (
+            <div key={item.id} className="etiqueta-card">
+              <div>
+                <div className="etiqueta-title">
+                  {item.nombre} ({item.cantidad})
+                </div>
+                <div className="etiqueta-actions">
+                  <button
+                    className="btn-action btn-edit"
+                    onClick={() =>
+                      navigate("/edit", {
+                        state: { etiquetaEditar: item, tipoEtiqueta: tipo },
+                      })
+                    }
+                  >
+                    Editar
+                  </button>
+                  <button className="btn-action btn-delete">Eliminar</button>
+                  <button className="btn-action btn-print">Imprimir</button>
+                </div>
+              </div>
+
+              <input
+                type="checkbox"
+                className="etiqueta-checkbox"
+                checked={selectedIds.includes(item.id)}
+                onChange={() => toggleSelect(item.id)}
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className="footer-print">
+          <button className="btn-action btn-print">
+            Imprimir seleccionadas
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

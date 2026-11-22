@@ -28,15 +28,24 @@ const DATOS_INICIALES = {
 
 //____________________Funcion principal __________________
 
-export default function Generator() {
-  const [tipo, setTipo] = useState("");
-  const [datos, setDatos] = useState(DATOS_INICIALES);
+export default function Generator({
+  esEdicion = false,
+  tipoInicial = "",
+  datosIniciales = DATOS_INICIALES,
+  onSubmitCustom = null,
+}) {
+  const [tipo, setTipo] = useState(tipoInicial);
+  const [datos, setDatos] = useState(datosIniciales);
 
   const handleChange = (campo, valor) =>
     setDatos((prev) => ({ ...prev, [campo]: valor }));
 
   const handleSubmit = async (e) => {
   e.preventDefault();
+    if (onSubmitCustom) {
+      await onSubmitCustom(datos);
+      return;
+    }
 
   const esReactivo = tipo === "reactivo";
   const endpoint = esReactivo
@@ -73,9 +82,10 @@ export default function Generator() {
   return (
     <div className="auth-wrapper">
       <div className="auth-card-faded-title">
-        <h2>Generar Etiqueta</h2>
+        <h2>{esEdicion ? "Editar Etiqueta" : "Generar Etiqueta"}</h2>
       </div>
 
+      {!esEdicion && (
       <div className="selector">
         <button
           type="button"
@@ -92,6 +102,7 @@ export default function Generator() {
           Solución
         </button>
       </div>
+      )}
 
       {tipo && (
         <form onSubmit={handleSubmit}>
@@ -202,10 +213,20 @@ function Formulario({ datos, onChange }) {
             onChange={(e) => onChange("unidad", e.target.value)}
             required
           >
-            <option value="">Unidad</option>
-            <option value="unidad1">Unidad1</option>
-            <option value="unidad2">Unidad2</option>
-            <option value="unidad3">Unidad3</option>
+            <option value="">Selecciona una unidad</option>
+            <option value="%">% (porcentaje)</option>
+            <option value="% m/m">% m/m</option>
+            <option value="% m/v">% m/v</option>
+            <option value="% v/v">% v/v</option>
+            <option value="g/L">g/L</option>
+            <option value="mg/L">mg/L</option>
+            <option value="mol/L">mol/L</option>
+            <option value="mol/kg">mol/kg</option>
+            <option value="eq/L">eq/L</option>
+            <option value="mmol/L">mmol/L</option>
+            <option value="pmm">pmm</option>
+            <option value="ppb">ppb</option>
+            <option value="ppt">ppt</option>
           </select>
         </div>
       </div>

@@ -12,6 +12,8 @@ import Generator from './components/Generator';
 import ForgotPassword from './components/ForgotPassword';
 import VerifyCode from './components/VerifyCode';
 import ResetPassword from './components/ResetPassword';
+import Dashboard from "./components/Management";
+import Edit from './components/Edit';
 import './App.css';
 
 function MainLayout({ children }) {
@@ -69,9 +71,7 @@ function AppRoutes() {
         path="/management"
         element={
           <MainLayout>
-            <div style={{ textAlign: 'center', padding: '50px', color: '#111827' }}>
-              <h2>Vista de Gestión de Etiquetas (Próximamente)</h2>
-            </div>
+            <Dashboard />
           </MainLayout>
         }
       />
@@ -99,6 +99,10 @@ function AppRoutes() {
           </MainLayout>
         }
       />
+      <Route path="/edit" element={
+        <MainLayout>
+          <Edit/>
+        </MainLayout>} />
     </Routes>
   );
 }
