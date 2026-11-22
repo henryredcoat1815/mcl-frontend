@@ -1,17 +1,46 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PasswordToggleIcon } from './PasswordToggleIcon';
+import { toast } from "react-toastify";
+import { useAuthContext } from '../context/AuthContext';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [remember, setRemember] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { loginUser } = useAuthContext();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Conexión posterior con Django backend
-    navigate('/management');
+    const newErrors = {};
+    if (!email.trim()) newErrors.email = "El correo es obligatorio";
+    if (!password.trim()) newErrors.password = "La contraseña es obligatoria";
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    setErrors({});
+    setLoading(true);
+
+    try {
+      await loginUser(email, password, remember);
+      toast.success("¡Inicio de sesión exitoso!", {
+        position: "top-right",
+        autoClose: 2000,
+      });
+      navigate('/management');
+    } catch (error) {
+      console.error("Error en login:", error);
+      toast.error(error.message || "Error al iniciar sesión. Intenta de nuevo.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -35,6 +64,7 @@ export default function Login() {
               onChange={(e) => setEmail(e.target.value)}
               required
             />
+            {errors.email && <small className="field-error">{errors.email}</small>}
           </div>
 
           <div className="form-group">
@@ -56,16 +86,21 @@ export default function Login() {
                 <PasswordToggleIcon visible={showPassword} />
               </button>
             </div>
+            {errors.password && <small className="field-error">{errors.password}</small>}
           </div>
 
           <div className="form-checkbox">
             <label>
-              <input type="checkbox" /> Recordarme
+              <input
+                type="checkbox"
+                checked={remember}
+                onChange={(e) => setRemember(e.target.checked)}
+              /> Recordarme
             </label>
           </div>
 
-          <button type="submit" className="btn-success">
-            Ingresar
+          <button type="submit" className="btn-success" disabled={loading}>
+            {loading ? 'Ingresando...' : 'Ingresar'}
           </button>
         </form>
 

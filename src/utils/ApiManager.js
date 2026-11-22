@@ -55,7 +55,7 @@ apiProtected.interceptors.response.use(
 
       try {
         // Intentar refrescar usando cookie HTTP-only
-        await axios.post(`${API_URL}token/refresh/`, null, {
+        await axios.post(`${API_URL}refresh/`, null, {
           withCredentials: true,
           headers: {
             'X-CSRFToken': getCookie('csrftoken'),

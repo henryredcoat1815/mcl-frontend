@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Pictogramas, Rombo } from "./Pictogram";
-import apiManager from "../utils/ApiManager";
+import apiProtected from "../utils/ApiManager";
 
 const DATOS_INICIALES = {
   // comunes
@@ -63,7 +63,7 @@ export default function Generator() {
       };
 
   try {
-    const respuesta = await apiManager.post(endpoint, payload);
+    const respuesta = await apiProtected.post(endpoint, payload);
     console.log("Etiqueta guardada:", respuesta.data);
   } catch (error) {
     console.error("No se pudo guardar la etiqueta:", error.response?.data ?? error.message);
