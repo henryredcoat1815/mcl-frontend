@@ -1,26 +1,51 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "./Sidebar";
+import apiManager from "../utils/apiManager";
 
-//datos de prueba
+/*   /datos de prueba segun eso ya puse datos reales
 const MOCK_DATA = [
   { id: 1, nombre: "Acetona", cantidad: 3, tipo: "solucion" },
   { id: 2, nombre: "Alcohol", cantidad: 2, tipo: "solucion" },
   { id: 3, nombre: "Ácido Clorhídrico", cantidad: 4, tipo: "solucion" },
   { id: 4, nombre: "Hidróxido de Sodio", cantidad: 5, tipo: "reactivo" },
 ];
-
+*/
 export default function Dashboard() {
+  const [etiquetas, setEtiquetas] = useState([]);
+  const [error, setError] = useState("");
+
+useEffect(() => {
+  Promise.all([
+    apiManager.get("etiquetas/reactivos/"),
+    apiManager.get("etiquetas/soluciones/"),
+  ])
+    .then(([reactivos, soluciones]) => {
+      setEtiquetas([
+        ...reactivos.data.map((item) => ({
+          ...item,
+          nombre: item.nombre_reactivo,
+          tipo: "reactivo",
+        })),
+        ...soluciones.data.map((item) => ({
+          ...item,
+          nombre: item.nombre_sol,
+          tipo: "solucion",
+        })),
+      ]);
+    })
+    .catch(() => setError("No se pudieron cargar las etiquetas."));
+}, []);
   const navigate = useNavigate();
   const [tipo, setTipo] = useState("solucion");
   const [search, setSearch] = useState("");
   const [selectedIds, setSelectedIds] = useState([]);
 
-  const filtrados = MOCK_DATA.filter(
-    (item) =>
-      item.tipo === tipo &&
-      item.nombre.toLowerCase().includes(search.toLowerCase()),
-  );
+  const filtrados = etiquetas.filter(
+  (item) =>
+    item.tipo === tipo &&
+    item.nombre.toLowerCase().includes(search.toLowerCase()),
+);
 
   const toggleSelect = (id) => {
     setSelectedIds((prev) =>
@@ -35,8 +60,9 @@ export default function Dashboard() {
       <div className="auth-wrapped">
         <div className="auth-card-faded-title">
           <h2>Gestión de etiquetas</h2>
+          
         </div>
-
+        {error && <p role="alert">{error}</p>}
         <input
           type="text"
           className="search-bar"
