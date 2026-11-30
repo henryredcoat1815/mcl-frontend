@@ -12,8 +12,9 @@ import Generator from './components/Generator';
 import ForgotPassword from './components/ForgotPassword';
 import VerifyCode from './components/VerifyCode';
 import ResetPassword from './components/ResetPassword';
-import Dashboard from "./components/Management";
+import Dashboard from './components/Management';
 import Edit from './components/Edit';
+import PrintPreview from './components/PrintPreview';
 import './App.css';
 
 function MainLayout({ children }) {
@@ -99,10 +100,22 @@ function AppRoutes() {
           </MainLayout>
         }
       />
-      <Route path="/edit" element={
-        <MainLayout>
-          <Edit/>
-        </MainLayout>} />
+      <Route
+        path="/edit"
+        element={
+          <MainLayout>
+            <Edit />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/print"
+        element={
+          <MainLayout>
+            <PrintPreview />
+          </MainLayout>
+        }
+      />
     </Routes>
   );
 }
