@@ -1,7 +1,7 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Generator from "./Generator";
-
+import apiManager from "../utils/ApiManager";
 export default function Edit() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -48,7 +48,45 @@ export default function Edit() {
   };
 
   const handleActualizar = async (datosActualizados) => {
-  };
+  const esReactivo = tipo === "reactivo";
+
+  const endpoint = esReactivo
+    ? `etiquetas/reactivos/${etiqueta.id}/`
+    : `etiquetas/soluciones/${etiqueta.id}/`;
+
+  const payload = esReactivo
+    ? {
+        nombre_reactivo: datosActualizados.name,
+        fecha_caducidad: datosActualizados.date2,
+        concentracion: datosActualizados.concentracion,
+        responsable: datosActualizados.responsable,
+        num_cas: datosActualizados.numeroKas,
+        pictogramas: datosActualizados.mostrarPictogramas
+          ? datosActualizados.pictogramas
+          : [],
+      }
+    : {
+        nombre_sol: datosActualizados.name,
+        fecha_caducidad: datosActualizados.date2,
+        concentracion: datosActualizados.concentracion,
+        responsable: datosActualizados.responsable,
+        sustancias: datosActualizados.sustUtil,
+        recomendaciones: datosActualizados.recomendacion,
+        pictogramas: datosActualizados.mostrarPictogramas
+          ? datosActualizados.pictogramas
+          : [],
+      };
+
+  try {
+    await apiManager.put(endpoint, payload);
+    navigate("/management");
+  } catch (error) {
+    console.error(
+      "No se pudo actualizar:",
+      error.response?.data ?? error.message,
+    );
+  }
+};
 
   return (
     <Generator

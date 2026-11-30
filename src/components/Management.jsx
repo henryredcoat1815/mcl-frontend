@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "./Sidebar";
-import apiManager from "../utils/apiManager";
+import apiManager from "../utils/ApiManager";
 
 /*   /datos de prueba segun eso ya puse datos reales
 const MOCK_DATA = [
@@ -52,6 +52,33 @@ useEffect(() => {
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   };
+
+  const eliminarEtiqueta = async (item) => {
+  if (!window.confirm(`¿Eliminar la etiqueta "${item.nombre}"?`)) {
+    return;
+  }
+
+  const endpoint =
+    item.tipo === "reactivo"
+      ? `etiquetas/reactivos/${item.id}/`
+      : `etiquetas/soluciones/${item.id}/`;
+
+  try {
+    await apiManager.delete(endpoint);
+
+    setEtiquetas((etiquetasActuales) =>
+      etiquetasActuales.filter((etiqueta) => etiqueta !== item),
+    );
+
+    setSelectedIds((ids) => ids.filter((id) => id !== item.id));
+  } catch (error) {
+    setError("No se pudo eliminar la etiqueta.");
+    console.error(
+      "Error al eliminar:",
+      error.response?.data ?? error.message,
+    );
+  }
+};
 
   return (
     <div className="page-with-sidebar">
@@ -106,7 +133,9 @@ useEffect(() => {
                   >
                     Editar
                   </button>
-                  <button className="btn-action btn-delete">Eliminar</button>
+                  <button className="btn-action btn-delete" onClick={() => eliminarEtiqueta(item)}>
+                    Eliminar
+                  </button>
                   <button className="btn-action btn-print">Imprimir</button>
                 </div>
               </div>
