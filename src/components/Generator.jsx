@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Pictogramas, Rombo } from "./Pictogram";
 import apiProtected from "../utils/ApiManager";
+import Sidebar from "./Sidebar";
 
 const DATOS_INICIALES = {
   // comunes
@@ -80,6 +81,9 @@ export default function Generator({
 };
 
   return (
+    <div className="page-with-sidebar">
+      <Sidebar/>
+
     <div className="auth-wrapper">
       <div className="auth-card-faded-title">
         <h2>{esEdicion ? "Editar Etiqueta" : "Generar Etiqueta"}</h2>
@@ -153,6 +157,7 @@ export default function Generator({
           
         </form>
       )}
+    </div>
     </div>
   );
 }

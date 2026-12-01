@@ -14,6 +14,8 @@ import VerifyCode from './components/VerifyCode';
 import ResetPassword from './components/ResetPassword';
 import Dashboard from './components/Management';
 import Edit from './components/Edit';
+import Perfil from './components/Perfil';
+import Config from './components/Config';
 import PrintPreview from './components/PrintPreview';
 import './App.css';
 
@@ -113,6 +115,22 @@ function AppRoutes() {
         element={
           <MainLayout>
             <PrintPreview />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/perfil"
+        element={
+          <MainLayout>
+            <Perfil />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/config"
+        element={
+          <MainLayout>
+            <Config />
           </MainLayout>
         }
       />
