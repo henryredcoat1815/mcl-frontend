@@ -18,7 +18,10 @@ import Perfil from './components/Perfil';
 import Config from './components/Config';
 import PrintPreview from './components/PrintPreview';
 import Contact from './components/Contact';
+import PrivacyPolicy from './components/PrivacyPolicy';
+import TermsConditions from './components/TermsConditions';
 import './App.css';
+
 
 function MainLayout({ children }) {
   const location = useLocation();
@@ -140,6 +143,22 @@ function AppRoutes() {
         element={
           <MainLayout>
             <Contact />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/privacy"
+        element={
+          <MainLayout>
+            <PrivacyPolicy />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/terms"
+        element={
+          <MainLayout>
+            <TermsConditions />
           </MainLayout>
         }
       />

@@ -73,7 +73,25 @@ export default function Register() {
 
           <div className="form-checkbox">
             <label>
-              <input type="checkbox" required /> Acepto los Términos y condiciones y el Aviso de privacidad.
+              <input type="checkbox" required /> Acepto los{' '}
+              <a
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-legal-link"
+              >
+                Términos y condiciones
+              </a>{' '}
+              y el{' '}
+              <a
+                href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-legal-link"
+              >
+                Aviso de privacidad
+              </a>
+              .
             </label>
           </div>
 
