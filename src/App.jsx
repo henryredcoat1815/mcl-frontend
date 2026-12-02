@@ -18,6 +18,7 @@ import Perfil from './components/Perfil';
 import Config from './components/Config';
 import PrintPreview from './components/PrintPreview';
 import './App.css';
+import Contact from './components/Contact';
 
 function MainLayout({ children }) {
   const location = useLocation();
@@ -53,7 +54,7 @@ function AppRoutes() {
             <Login />
           </MainLayout>
         }
-      />
+      />      import Contact from './components/Contact';
       <Route
         path="/register"
         element={
@@ -131,6 +132,14 @@ function AppRoutes() {
         element={
           <MainLayout>
             <Config />
+          </MainLayout>
+        }
+      />
+      <Route
+         path="/contact"
+        element={
+          <MainLayout>
+            <Contact />
           </MainLayout>
         }
       />

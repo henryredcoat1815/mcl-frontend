@@ -136,7 +136,26 @@ useEffect(() => {
                   <button className="btn-action btn-delete" onClick={() => eliminarEtiqueta(item)}>
                     Eliminar
                   </button>
-                  <button className="btn-action btn-print">Imprimir</button>
+                  <button
+                    className="btn-action btn-print"
+                    onClick={() =>
+                     navigate("/print", {
+                      state: {
+                        etiquetaId: item.id,
+                        tipoEtiqueta: item.tipo,
+                        label: {
+                          name: item.nombre,
+                          formula: item.formula || "",
+                          sampleId: `MCL-${String(item.id).padStart(4, "0")}`,
+                          preparedDate: item.fecha_creacion || "",
+                          headerText: item.tipo === "reactivo" ? "REACTIVO" : "SOLUCIÓN",
+                         },
+                        },
+                      })
+                    }
+                  >
+                    Imprimir
+                  </button>
                 </div>
               </div>
 

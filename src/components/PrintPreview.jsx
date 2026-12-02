@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import ChemicalLabelSVG from './ChemicalLabelSVG';
-
+import ApiManager from '../utils/ApiManager';
 const LABELS_PER_PAGE = 12; // 2 columnas x 6 filas (90x40mm)
 
 const PAPER_SIZES = {
@@ -106,30 +106,39 @@ export default function PrintPreview() {
     setSelectedPage('all');
   };
 
-  const handleExportPDF = () => {
-    // Payload listo para enviar a Django REST Framework + ReportLab
-    const payload = {
-      sheet: {
-        paper: currentPaper.key,
-        width_mm: currentPaper.widthMm,
-        height_mm: currentPaper.heightMm,
-        columns: 2,
-        rows: 6,
-      },
-      labelSize: {
-        width_mm: 90,
-        height_mm: 40,
-      },
-      quantity: activeQuantity,
-      label: labelData,
-    };
+  const handleExportPDF = async () => {
+  const { tipoEtiqueta, etiquetaId } = location.state || {};
 
-    console.log('Contrato JSON enviado al backend ReportLab:', payload);
-    toast.success(
-      `Generando PDF en ${currentPaper.label} (${activeQuantity} etiquetas en ${totalPages} pág.)...`
+  if (!tipoEtiqueta || !etiquetaId) {
+    toast.error("Abre la vista previa desde una etiqueta guardada.");
+    return;
+  }
+
+  try {
+    const response = await ApiManager.post(
+      "etiquetas/exportar-pdf/",
+      {
+        tipo: tipoEtiqueta,
+        etiqueta_id: etiquetaId,
+        paper: currentPaper.key,
+        quantity: activeQuantity,
+      },
+      { responseType: "blob" },
     );
-    // Aquí irá la llamada fetch/axios POST a /api/labels/export-pdf/
-  };
+
+    const url = URL.createObjectURL(response.data);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${labelData.name}_${labelData.sampleId}.pdf`;
+    link.click();
+    URL.revokeObjectURL(url);
+
+    toast.success("PDF descargado.");
+  } catch (error) {
+    console.error("No se pudo generar el PDF:", error.response?.data ?? error.message);
+    toast.error("No se pudo generar el PDF.");
+  }
+};
 
   return (
     <div className="print-page-container">
