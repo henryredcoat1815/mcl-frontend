@@ -1,13 +1,26 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { apiPublic } from "../utils/ApiManager";
+import { mensajeDeErrorApi } from "../utils/mensajeDeErrorApi";
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    navigate("/verify-code", { state: { email } });
+    setLoading(true);
+    try {
+      await apiPublic.post("reset/enviar-codigo/", { email });
+      // "desdeRecuperacion" es lo que permite entrar a /verify-code
+      navigate("/verify-code", { state: { email, desdeRecuperacion: true } });
+    } catch (error) {
+      toast.error(mensajeDeErrorApi(error));
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -35,8 +48,8 @@ export default function ForgotPassword() {
             />
           </div>
 
-          <button type="submit" className="btn-success">
-            Enviar código
+          <button type="submit" className="btn-success" disabled={loading}>
+            {loading ? "Enviando..." : "Enviar código"}
           </button>
         </form>
 

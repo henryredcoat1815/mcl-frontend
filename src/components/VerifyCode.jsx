@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { apiPublic } from "../utils/ApiManager";
+import { mensajeDeErrorApi } from "../utils/mensajeDeErrorApi";
 
 const CODE_LENGTH = 6;
 const INITIAL_SECONDS = 5 * 60; // 5 minutos = 300 segundos
@@ -7,6 +10,7 @@ const INITIAL_SECONDS = 5 * 60; // 5 minutos = 300 segundos
 export default function VerifyCode() {
   const [digits, setDigits] = useState(Array(CODE_LENGTH).fill(""));
   const [secondsLeft, setSecondsLeft] = useState(INITIAL_SECONDS);
+  const [verificando, setVerificando] = useState(false);
   const inputsRef = useRef([]);
   const navigate = useNavigate();
   const location = useLocation();
@@ -21,6 +25,11 @@ export default function VerifyCode() {
 
     return () => clearInterval(interval);
   }, [secondsLeft]);
+
+  // Solo se puede llegar aquí desde "Recuperar contraseña" (ForgotPassword)
+  if (!location.state?.desdeRecuperacion || !email) {
+    return <Navigate to="/forgot-password" replace />;
+  }
 
   const formatTime = (totalSeconds) => {
     const minutes = Math.floor(totalSeconds / 60);
@@ -64,17 +73,37 @@ export default function VerifyCode() {
     }
   };
 
-  const handleResendCode = () => {
+  const handleResendCode = async () => {
     if (secondsLeft > 0) return;
-    setDigits(Array(CODE_LENGTH).fill(""));
-    setSecondsLeft(INITIAL_SECONDS);
-    inputsRef.current[0]?.focus();
+    try {
+      await apiPublic.post("reset/enviar-codigo/", { email });
+      setDigits(Array(CODE_LENGTH).fill(""));
+      setSecondsLeft(INITIAL_SECONDS);
+      inputsRef.current[0]?.focus();
+      toast.success("Te enviamos un nuevo código.");
+    } catch (error) {
+      toast.error(mensajeDeErrorApi(error));
+    }
   };
 
-  const handleVerify = (e) => {
+  const handleVerify = async (e) => {
     e.preventDefault();
     const code = digits.join("");
-    navigate("/reset-password", { state: { email, code } });
+    if (code.length < CODE_LENGTH) {
+      toast.error("Ingresa los 6 dígitos del código.");
+      return;
+    }
+
+    setVerificando(true);
+    try {
+      await apiPublic.post("reset/verificar-codigo/", { email, code });
+      // Solo aquí se permite pasar a /reset-password
+      navigate("/reset-password", { state: { email, verificado: true } });
+    } catch (error) {
+      toast.error(mensajeDeErrorApi(error));
+    } finally {
+      setVerificando(false);
+    }
   };
 
   return (
@@ -127,8 +156,8 @@ export default function VerifyCode() {
             ))}
           </div>
 
-          <button type="submit" className="btn-success">
-            Confirmar código
+          <button type="submit" className="btn-success" disabled={verificando}>
+            {verificando ? "Verificando..." : "Confirmar código"}
           </button>
         </form>
 

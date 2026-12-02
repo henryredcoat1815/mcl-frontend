@@ -1,6 +1,9 @@
 import React, { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import { PasswordToggleIcon } from "./PasswordToggleIcon";
+import { apiPublic } from "../utils/ApiManager";
+import { mensajeDeErrorApi } from "../utils/mensajeDeErrorApi";
 
 export default function ResetPassword() {
   const [password, setPassword] = useState("");
@@ -8,17 +11,46 @@ export default function ResetPassword() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleSubmit = (e) => {
+  // Solo se llega aquí después de verificar el código en /verify-code
+  if (!location.state?.verificado || !location.state?.email) {
+    return <Navigate to="/forgot-password" replace />;
+  }
+  const email = location.state.email;
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (password.length < 8) {
+      setError("La contraseña debe tener al menos 8 caracteres.");
+      return;
+    }
     if (password !== confirmPassword) {
       setError("Las contraseñas no coinciden.");
       return;
     }
     setError("");
-    navigate("/login");
+
+    setLoading(true);
+    try {
+      await apiPublic.post("reset/cambiar-contrasena/", { email, password });
+      toast.success("Tu contraseña se actualizó. Ya puedes iniciar sesión.", {
+        position: "top-right",
+        autoClose: 2000,
+      });
+      navigate("/login", { replace: true });
+    } catch (err) {
+      const mensaje = mensajeDeErrorApi(err);
+      toast.error(mensaje);
+      // Si el código ya no es válido (p. ej. 403), se regresa al inicio del flujo
+      if (err.response?.status === 403) {
+        navigate("/forgot-password", { replace: true });
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -31,9 +63,7 @@ export default function ResetPassword() {
       <div className="auth-card">
         <h3>Restablecer contraseña</h3>
         <p className="auth-desc">
-          {location.state?.email
-            ? `Crea una nueva contraseña para ${location.state.email}.`
-            : "Ingresa y confirma tu nueva contraseña."}
+          {`Crea una nueva contraseña para ${email}.`}
         </p>
 
         <form onSubmit={handleSubmit}>
@@ -81,8 +111,8 @@ export default function ResetPassword() {
 
           {error && <p className="auth-error-msg">{error}</p>}
 
-          <button type="submit" className="btn-success">
-            Guardar contraseña
+          <button type="submit" className="btn-success" disabled={loading}>
+            {loading ? "Guardando..." : "Guardar contraseña"}
           </button>
         </form>
       </div>
