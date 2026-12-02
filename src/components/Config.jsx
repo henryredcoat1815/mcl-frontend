@@ -7,19 +7,21 @@ export default function Perfil() {
   const navigate = useNavigate();
   const [recordarSesion, setRecordarSesion] = useState(false);
   const [confirmarEliminar, setConfirmarEliminar] = useState(false);
+  
+  const { iniciadaSesion, logoutUser } = useAuthContext();
 
-  const { iniciadaSesion } = useAuthContext();
-    if (!iniciadaSesion) {
-        return <Navigate to="/login" replace />;
-  }
-
+  // Los hooks van antes del return condicional para no romper las reglas de React
   useEffect(() => {
     const guardado = localStorage.getItem("recordarSesion") === "true";
     setRecordarSesion(guardado);
   }, []);
 
-  const handleCerrarSesion = () => {
-    //Borren la sesión 🗣️🗣️
+  if (!iniciadaSesion) {
+    return <Navigate to="/login" replace />;
+  }
+
+  const handleCerrarSesion = async () => {
+    await logoutUser();
     navigate("/login");
   };
 
@@ -41,12 +43,6 @@ export default function Perfil() {
   return (
     <div className="page-with-sidebar">
       <Sidebar />
-
-      <div className="btn-perfil">
-        <button className="btn-logout" onClick={handleCerrarSesion}>
-          Cerrar sesión
-        </button>
-      </div>
       <div className="config-sesion">
         <h2>Configuración de sesión</h2>
         <div className="recordar-sesion">

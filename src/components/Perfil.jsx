@@ -12,7 +12,7 @@ export default function Perfil() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [mensajeExito, setMensajeExito] = useState(false);
-  const { iniciadaSesion } = useAuthContext();
+  const { iniciadaSesion, logoutUser } = useAuthContext();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -30,24 +30,9 @@ export default function Perfil() {
     setShowPassword((prev) => !prev);
   };
 
-  const handleCerrarSesion = () => {
-    // Borren la sesión 🗣️🗣️
-    localStorage.removeItem("token");
-    localStorage.removeItem("usuario");
-    sessionStorage.clear();
-    navigate("/login");
-  };
-
   return (
     <div className="page-with-sidebar">
       <Sidebar />
-
-      <div className="btn-perfil">
-        <button className="btn-logout" onClick={handleCerrarSesion}>
-          Cerrar sesión
-        </button>
-      </div>
-
       <div className="auth-wrappedr">
         <div className="auth-card-perfil">
 

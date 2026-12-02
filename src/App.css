@@ -296,6 +296,12 @@ button{
   border-radius: 6px;
   margin-right: 3%;
   font-size: 15px;
+  color: #111827;
+  background-color: #ffffff;
+}
+.element-content select.select-seleccionado {
+  background-color: #bbf7d0;
+  border-color: #166534;
 }
 .element-content label,
 .rombo-content label{
@@ -347,6 +353,7 @@ button{
   flex: 1;
   height: 100%;
   background-color: #ffffff;
+  color: #111827;
   border: none;
   border-radius: 4px;
   cursor: pointer;

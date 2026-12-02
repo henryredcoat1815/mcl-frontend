@@ -1,18 +1,53 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import { PasswordToggleIcon } from './PasswordToggleIcon';
+import { apiPublic } from '../utils/ApiManager';
+
+// Convierte el error de DRF (p. ej. { correoElectronico: ["ya existe"] }) en un mensaje legible
+const mensajeDeError = (error) => {
+  const data = error.response?.data;
+  if (!data) return 'No se recibió respuesta del servidor';
+  if (typeof data === 'string') return data;
+  if (data.detail) return data.detail;
+  const primero = Object.values(data)[0];
+  return Array.isArray(primero) ? primero[0] : String(primero);
+};
 
 export default function Register() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Lógica de registro para la BD
-    navigate('/login');
+
+    if (password.length < 8) {
+      toast.error('La contraseña debe tener al menos 8 caracteres.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await apiPublic.post('register/', {
+        nombre: fullName,
+        correoElectronico: email,
+        password,
+      });
+      toast.success('¡Cuenta creada! Ya puedes iniciar sesión.', {
+        position: 'top-right',
+        autoClose: 2000,
+      });
+      navigate('/login');
+    } catch (error) {
+      console.error('Error en registro:', error.response?.data ?? error.message);
+      toast.error(mensajeDeError(error));
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -95,8 +130,8 @@ export default function Register() {
             </label>
           </div>
 
-          <button type="submit" className="btn-success">
-            Crear cuenta
+          <button type="submit" className="btn-success" disabled={loading}>
+            {loading ? 'Creando cuenta...' : 'Crear cuenta'}
           </button>
         </form>
 

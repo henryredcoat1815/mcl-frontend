@@ -22,6 +22,7 @@ import PrivacyPolicy from './components/PrivacyPolicy';
 import TermsConditions from './components/TermsConditions';
 import './App.css';
 
+import './responsive.css';
 
 function MainLayout({ children }) {
   const location = useLocation();

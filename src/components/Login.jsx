@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PasswordToggleIcon } from './PasswordToggleIcon';
 import { toast } from "react-toastify";
@@ -12,7 +12,14 @@ export default function Login() {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const { loginUser } = useAuthContext();
+  const { loginUser, iniciadaSesion } = useAuthContext();
+
+  // Si ya hay una sesión activa en el AuthContext, no mostrar el login
+  useEffect(() => {
+    if (iniciadaSesion) {
+      navigate('/management', { replace: true });
+    }
+  }, [iniciadaSesion, navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

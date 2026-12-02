@@ -1,9 +1,16 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import logoMCL from '../assets/MCL.jpeg';
+import { useAuthContext } from '../context/AuthContext';
 
 export default function Navbar() {
   const navigate = useNavigate();
+  const { iniciadaSesion, logoutUser } = useAuthContext();
+
+  const handleCerrarSesion = async () => {
+    await logoutUser();
+    navigate('/login');
+  };
 
   return (
     <header className="navbar">
@@ -18,6 +25,11 @@ export default function Navbar() {
         <span onClick={() => navigate('/generator')}>Nueva Etiqueta</span>
         <span onClick={() => navigate('/management')}>Gestión</span>
         <span onClick={() => navigate('/contact')}>Contacto</span>
+        {iniciadaSesion && (
+          <button type="button" className="btn-logout" onClick={handleCerrarSesion}>
+            Cerrar sesión
+          </button>
+        )}
         <div className="nav-profile-icon" onClick={() => navigate('/login')}>
           <svg
             viewBox="0 0 24 24"

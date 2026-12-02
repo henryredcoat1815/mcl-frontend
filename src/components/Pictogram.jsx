@@ -12,17 +12,19 @@ const CATALOGO_PICTOGRAMAS = [
 ];
 
 const CAMPOS_NIVEL = [
-  { id: "salud", label: "Riesgo a la salud" },
-  { id: "inflamabilidad", label: "Inflamabilidad" },
-  { id: "reactividad", label: "Reactividad" },
+  { id: "salud", label: "Riesgo a la salud", value:0 },
+  { id: "inflamabilidad", label: "Inflamabilidad", value: 0 },
+  { id: "reactividad", label: "Reactividad", value: 0 },
 ];
 
 const RIESGOS_ESPECIFICOS = [
+  { id: "reacciona-agua", label: "Reacciona con agua" },
+  { id: "oxidante", label: "Oxidante" },
+  { id: "asfixiante", label: "Gas asfixiante simple" },
   { id: "radioactivo", label: "Radioactivo" },
   { id: "corrosivo", label: "Corrosivo" },
   { id: "biologico", label: "Riesgo biológico" },
   { id: "epidemiologico", label: "Riesgo epidemiológico" },
-  { id: "reacciona-agua", label: "Reacciona con agua" },
   { id: "oxidante", label: "Oxidante" },
   { id: "acido", label: "Ácido" },
   { id: "criogenico", label: "Criogénico" },
@@ -67,6 +69,79 @@ export function Pictogramas({ seleccionados, onChange }) {
   );
 }
 
+const COLORES_RIESGO = {
+  salud: "#1d4ed8",          // azul
+  inflamabilidad: "#dc2626", // rojo
+  reactividad: "#facc15",    // amarillo
+};
+
+const ABREVIATURA_ESPECIFICA = {
+  radioactivo: "R",
+  corrosivo: "COR",
+  biologico: "BIO",
+  epidemiologico: "Xn Nocivo",
+  "reacciona-agua": "W",
+  oxidante: "OX",
+  acido: "ACID",
+  criogenico: "CRYO",
+  asfixiante: "SA",
+};
+
+const normalizarNivel = (valor) => {
+  const n = parseInt(valor, 10);
+  return Number.isNaN(n) ? "–" : Math.min(4, Math.max(0, n));
+};
+
+export function RomboSVG({ valores }) {
+  const especificos = valores.especial
+    .map((id) => ABREVIATURA_ESPECIFICA[id])
+    .filter(Boolean);
+
+  // Cada cuadrante es un cuadrado rotado 45° (rombo) con media diagonal 50,
+  // colocado en su posición dentro del rombo exterior.
+  const cuadrantes = [
+    { id: "inflamabilidad", cx: 100, cy: 50, color: COLORES_RIESGO.inflamabilidad, texto: "#fff", valor: normalizarNivel(valores.inflamabilidad) },
+    { id: "salud", cx: 50, cy: 100, color: COLORES_RIESGO.salud, texto: "#fff", valor: normalizarNivel(valores.salud) },
+    { id: "reactividad", cx: 150, cy: 100, color: COLORES_RIESGO.reactividad, texto: "#111", valor: normalizarNivel(valores.reactividad) },
+  ];
+
+  const rombo = (cx, cy) =>
+    `${cx},${cy - 50} ${cx + 50},${cy} ${cx},${cy + 50} ${cx - 50},${cy}`;
+
+  return (
+    <svg viewBox="0 0 200 200" width="220" height="220" role="img" aria-label="Rombo de seguridad">
+      {/* Cuadrante de riesgo específico (blanco, abajo) */}
+      <polygon points={rombo(100, 150)} fill="#fff" stroke="#111" strokeWidth="3" />
+      {/* Riesgos específicos en cuadrícula de 2 columnas (hasta 8) */}
+      {especificos.map((t, i) => (
+        <text
+          key={t}
+          x={i % 2 === 0 ? 88 : 112}
+          y={132 + Math.floor(i / 2) * 11}
+          textAnchor="middle"
+          fontSize="9"
+          fontWeight="700"
+          fill="#111"
+        >
+          {t}
+        </text>
+      ))}
+
+      {cuadrantes.map((c) => (
+        <g key={c.id}>
+          <polygon points={rombo(c.cx, c.cy)} fill={c.color} stroke="#111" strokeWidth="3" />
+          <text x={c.cx} y={c.cy + 14} textAnchor="middle" fontSize="18" fontWeight="700" fill={c.texto}>
+            {c.valor}
+          </text>
+        </g>
+      ))}
+
+      {/* Borde exterior */}
+      <polygon points="100,0 200,100 100,200 0,100" fill="none" stroke="#111" strokeWidth="3" />
+    </svg>
+  );
+}
+
 export function Rombo({ valores, onChange }) {
   const cambiarNivel = (campo, valor) => {
     onChange({ ...valores, [campo]: valor });
@@ -84,7 +159,7 @@ export function Rombo({ valores, onChange }) {
   return (
     <div className="rombo-content">
       <div className="rombo">
-        <img src="/Picto/rombo.png" alt="Rombo de seguridad" />
+        <RomboSVG valores={valores} />
       </div>
 
       <div className="rombo">
@@ -96,6 +171,7 @@ export function Rombo({ valores, onChange }) {
               type="number"
               min="0"
               max="4"
+              placeholder="0-4"
               value={valores[campo.id]}
               onChange={(e) => cambiarNivel(campo.id, e.target.value)}
               required

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Pictogramas, Rombo } from "./Pictogram";
+import { toast } from "react-toastify";
 import apiProtected from "../utils/ApiManager";
 import Sidebar from "./Sidebar";
 
@@ -15,9 +16,9 @@ const DATOS_INICIALES = {
   pictogramas: [],
   rombo: false,
   romboValores: {
-    salud: "",
-    inflamabilidad: "",
-    reactividad: "",
+    salud: "0",
+    inflamabilidad: "0",
+    reactividad: "0",
     especial: [],
   },
   // reactivo
@@ -57,7 +58,8 @@ export default function Generator({
     ? {
         nombre_reactivo: datos.name,
         fecha_caducidad: datos.date2,
-        concentracion: datos.concentracion,
+        cantidad: datos.cantidad,
+        unidad: datos.unidad,
         responsable: datos.responsable,
         num_cas: datos.numeroKas,
         pictogramas: datos.mostrarPictogramas ? datos.pictogramas : [],
@@ -66,6 +68,7 @@ export default function Generator({
         nombre_sol: datos.name,
         fecha_caducidad: datos.date2,
         concentracion: datos.concentracion,
+        unidad: datos.unidad,
         responsable: datos.responsable,
         sustancias: datos.sustUtil,
         recomendaciones: datos.recomendacion,
@@ -73,8 +76,12 @@ export default function Generator({
       };
 
   try {
-    const respuesta = await apiProtected.post(endpoint, payload);
-    console.log("Etiqueta guardada:", respuesta.data);
+    await apiProtected.post(endpoint, payload);
+    toast.success("¡Guardado de etiqueta exitoso!", {
+            position: "top-right",
+            autoClose: 2000,
+          });
+          
   } catch (error) {
     console.error("No se pudo guardar la etiqueta:", error.response?.data ?? error.message);
   }
@@ -110,7 +117,7 @@ export default function Generator({
 
       {tipo && (
         <form onSubmit={handleSubmit}>
-          <Formulario datos={datos} onChange={handleChange} />
+          <Formulario datos={datos} onChange={handleChange} esReactivo={tipo === "reactivo"} />
 
           {tipo === "reactivo" && (
             <div className="element-content">
@@ -151,7 +158,7 @@ export default function Generator({
 
           <center>
             <button type="submit" className="btn-save">
-              Generar
+              {esEdicion ? "Editar" : "Generar"}
             </button>
           </center>
           
@@ -164,12 +171,37 @@ export default function Generator({
 
 //______________Formulario_______________
 
-function Formulario({ datos, onChange }) {
+function Formulario({ datos, onChange, esReactivo = false }) {
   const handleCheckboxPictogramas = (e) => {
     const checked = e.target.checked;
     onChange("mostrarPictogramas", checked);
     if (!checked) onChange("pictogramas", []);
   };
+  const unidades_sol = [
+    { value: "%", label: "% (porcentaje)" },
+    { value: "% m/m", label: "% m/m" },
+    { value: "% m/v", label: "% m/v" },
+    { value: "% v/v", label: "% v/v" },
+    { value: "g/L", label: "g/L" },
+    { value: "mg/L", label: "mg/L" },
+    { value: "mol/L", label: "mol/L" },
+    { value: "mol/kg", label: "mol/kg" },
+    { value: "eq/L", label: "eq/L" },
+    { value: "mmol/L", label: "mmol/L" },
+    { value: "ppm", label: "ppm" },
+    { value: "ppb", label: "ppb" },
+    { value: "ppt", label: "ppt" },
+  ];
+  const unidades_reactivo = [
+    { value: "g", label: "Gramo(s)" },
+    { value: "mg", label: "Miligramo(s)" },
+    { value: "kg", label: "Kilogramo(s)" },
+    { value: "ml", label: "Mililitro(s)" },
+    { value: "L", label: "Litro(s)" },
+    { value: "mol", label: "Mol(s)" },
+    { value: "mmol", label: "Milimol(s)" },
+    { value: "𝝁𝐦𝐨𝐥", label: "Micromol(s)" },
+  ]
 
   return (
     <div>
@@ -205,33 +237,33 @@ function Formulario({ datos, onChange }) {
       </div>
 
       <div className="element-content">
-        <label>Concentración</label>
+        <label>{esReactivo ? "Cantidad" : "Concentración"}</label>
         <div className="concentracion">
           <input
             type="number"
-            value={datos.concentracion}
-            onChange={(e) => onChange("concentracion", e.target.value)}
+            value={esReactivo ? datos.cantidad : datos.concentracion}
+            onChange={esReactivo ? (e) => onChange("cantidad", e.target.value): (e) => onChange("concentracion", e.target.value)}
             required
           />
           <select
             value={datos.unidad}
             onChange={(e) => onChange("unidad", e.target.value)}
+            className={datos.unidad ? "select-seleccionado" : ""}
             required
           >
             <option value="">Selecciona una unidad</option>
-            <option value="%">% (porcentaje)</option>
-            <option value="% m/m">% m/m</option>
-            <option value="% m/v">% m/v</option>
-            <option value="% v/v">% v/v</option>
-            <option value="g/L">g/L</option>
-            <option value="mg/L">mg/L</option>
-            <option value="mol/L">mol/L</option>
-            <option value="mol/kg">mol/kg</option>
-            <option value="eq/L">eq/L</option>
-            <option value="mmol/L">mmol/L</option>
-            <option value="pmm">pmm</option>
-            <option value="ppb">ppb</option>
-            <option value="ppt">ppt</option>
+            {esReactivo ? 
+              unidades_reactivo.map((unidad) => (
+              <option key={unidad.value} value={unidad.value}>
+                {unidad.label}
+              </option>
+            )) :
+            unidades_sol.map((unidad) => (
+              <option key={unidad.value} value={unidad.value}>
+                {unidad.label}
+              </option>
+            ))}
+            
           </select>
         </div>
       </div>
