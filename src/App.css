@@ -303,6 +303,19 @@ button{
   background-color: #bbf7d0;
   border-color: #166534;
 }
+.element-content textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100px;
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #111827;
+  background-color: #ffffff;
+  resize: vertical;
+}
 .element-content label,
 .rombo-content label{
   display: block;
@@ -329,8 +342,9 @@ button{
 
 .element-content,
 .selector {
-  box-sizing: border-box; 
-  width: 980px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 980px;
   margin: 20px auto;
   border: 1px solid #d1d5db;
   border-radius: 6px;
@@ -401,6 +415,38 @@ button{
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+/* Input con botón a un lado */
+.input-con-boton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.input-con-boton input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.input-con-boton button {
+  white-space: nowrap;
+}
+
+/* Estructura química (SVG de CAS) */
+.estructura-svg {
+  max-width: 260px;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px;
+}
+
+/* Asterisco de campo obligatorio */
+.campo-requerido {
+  color: #dc2626;
+  font-weight: bold;
+  margin-left: 2px;
 }
 
 /* ROMBO */
@@ -551,7 +597,7 @@ button{
 
 .sidebar-container,
 .sidebar {
-  width: 280px;
+  width: clamp(200px, 22vw, 280px);
   flex-shrink: 0;
   background-color: #ffffff;
   border-right: 1px solid #d1d5db;
@@ -587,6 +633,14 @@ button{
 .btn-action:focus-visible {
   outline: 2px solid #425c38;
   outline-offset: -2px;
+}
+
+/* El contenido ocupa el espacio que deja el sidebar, sin desbordarlo */
+.page-with-sidebar > .auth-wrapper,
+.page-with-sidebar > .auth-wrapped {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
 }
 
 .auth-wrapped {
@@ -706,6 +760,118 @@ button{
 .btn-delete { background-color: #ef4444; }
 .btn-print { background-color: #22c55e; padding: 7px 26px; }
 
+/* Vista previa de la etiqueta (azul cielo, reutilizable) */
+.btn-vista-previa {
+  border: none;
+  border-radius: 4px;
+  background-color: #7dd3fc;
+  color: #0c4a6e;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+.btn-vista-previa:hover:not(:disabled) { filter: brightness(0.95); }
+.btn-vista-previa:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Modal de previsualización */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+.modal-contenido {
+  background: #ffffff;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.modal-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.modal-encabezado h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #111827;
+}
+.modal-cerrar {
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #374151;
+  min-width: 44px;
+  min-height: 44px;
+}
+.modal-cuerpo {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+.modal-etiqueta {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+}
+
+/* Datos de la tarjeta */
+.etiqueta-info {
+  flex: 1;
+  min-width: 0;
+}
+.etiqueta-tipo {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  vertical-align: middle;
+}
+.etiqueta-tipo.tipo-reactivo { background-color: #425c38; }
+.etiqueta-tipo.tipo-solucion { background-color: #0ea5e9; }
+.etiqueta-datos {
+  list-style: none;
+  margin: 8px 0 12px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 4px 20px;
+  font-size: 0.9rem;
+  color: #374151;
+}
+.etiqueta-datos-ancho {
+  grid-column: 1 / -1;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.estado-caducidad {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.estado-caducidad.vigente { background-color: #dcfce7; color: #166534; }
+.estado-caducidad.por-caducar { background-color: #fef9c3; color: #854d0e; }
+.estado-caducidad.caducada { background-color: #fee2e2; color: #991b1b; }
+
 .etiqueta-checkbox {
   accent-color: #22c55e;
   width: 18px;
@@ -719,6 +885,122 @@ button{
   display: flex;
   justify-content: flex-end;
   margin-top: 16px;
+}
+
+/* Modal de cantidades por etiqueta */
+.modal-cantidades {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.modal-cantidad-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.modal-cantidad-fila input {
+  width: 110px;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 15px;
+}
+.modal-error {
+  color: #b91c1c;
+  font-size: 14px;
+  margin: 0;
+}
+.modal-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+.btn-cancelar {
+  background-color: #6b7280;
+}
+
+/* Vista previa de etiquetas (sidebar y hojas) */
+.label-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+/* Misma presentación que el modal del botón azul (ModalPrevisualizacion) */
+.label-img-preview {
+  width: 100%;
+  height: auto;
+  max-width: 680px;
+  display: block;
+}
+.lote-preview + .lote-preview {
+  margin-top: 12px;
+}
+.lote-nombre {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #374151;
+  text-align: center;
+}
+
+/* Cantidad por etiqueta (impresión de varias) */
+.cantidades-lotes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.cantidad-lote-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  color: #374151;
+}
+.cantidad-lote-input {
+  width: 86px;
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.cantidad-excedida {
+  color: #b91c1c;
+}
+
+/* Pestañas Hojas / PDF */
+.preview-tabs {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 12px;
+}
+.preview-tab {
+  padding: 6px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 14px;
+  cursor: pointer;
+}
+.preview-tab.active {
+  background-color: #166534;
+  border-color: #166534;
+  color: #ffffff;
+}
+.pdf-preview-area {
+  padding: 16px;
+  min-height: 420px;
+}
+.pdf-preview-frame {
+  width: 100%;
+  height: 720px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
 }
 
 /* VISTA DE IMPRESIÓN Y PREVIEW */

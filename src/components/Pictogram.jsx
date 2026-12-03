@@ -25,7 +25,6 @@ const RIESGOS_ESPECIFICOS = [
   { id: "corrosivo", label: "Corrosivo" },
   { id: "biologico", label: "Riesgo biológico" },
   { id: "epidemiologico", label: "Riesgo epidemiológico" },
-  { id: "oxidante", label: "Oxidante" },
   { id: "acido", label: "Ácido" },
   { id: "criogenico", label: "Criogénico" },
 ];
@@ -92,6 +91,81 @@ const normalizarNivel = (valor) => {
   return Number.isNaN(n) ? "–" : Math.min(4, Math.max(0, n));
 };
 
+// Riesgos específicos dentro del cuadrante blanco: con pocos, letra grande;
+// al aumentar la cantidad, la letra se reduce y se acomodan en 2 columnas.
+// Misma lógica que _disposicion_especificos en el backend (etiqueta de vista previa)
+const CENTRO_ESPECIFICOS = 155; // el bloque de riesgos se centra un poco abajo del cuadrante blanco
+const SEPARACION_ESPECIFICOS = 6; // espacio entre abreviaturas de una misma fila
+const ANCHO_LETRA = 0.72; // ancho estimado de una letra en negrita, en múltiplos del tamaño
+
+function disposicionEspecificos(especiales) {
+  const n = especiales.length;
+  if (n === 0) return { tamano: 0, posiciones: [] };
+
+  const cols = n <= 2 ? 1 : 2;
+  const filas = [];
+  for (let i = 0; i < n; i += cols) filas.push(especiales.slice(i, i + cols));
+
+  // Cada fila se mide con sus propias abreviaturas, según el ancho real del rombo en esa altura
+  const ajustar = (tamano) => {
+    const separacion = tamano * 1.15;
+    const inicio = CENTRO_ESPECIFICOS - (filas.length * separacion) / 2 + tamano * 0.8;
+    const cabe = filas.every((fila, indice) => {
+      const y = inicio + indice * separacion;
+      const semiancho = 50 - Math.max(Math.abs(y - 150), Math.abs(y - 0.7 * tamano - 150));
+      const anchos = fila.map((texto) => ANCHO_LETRA * tamano * texto.length);
+      const total = anchos.reduce((a, b) => a + b, 0) + (fila.length > 1 ? SEPARACION_ESPECIFICOS : 0);
+      return total <= 2 * (semiancho - 1);
+    });
+    return cabe ? { inicio, separacion } : null;
+  };
+
+  let tamano = 19;
+  let ajuste = null;
+  while (tamano >= 6) {
+    ajuste = ajustar(tamano);
+    if (ajuste) break;
+    tamano -= 0.5;
+  }
+  if (!ajuste) {
+    tamano = 6;
+    ajuste = ajustar(tamano) || {
+      inicio: CENTRO_ESPECIFICOS - (filas.length * tamano * 1.15) / 2 + tamano * 0.8,
+      separacion: tamano * 1.15,
+    };
+  }
+
+  const posiciones = [];
+  filas.forEach((fila, indice) => {
+    const y = ajuste.inicio + indice * ajuste.separacion;
+    const anchos = fila.map((texto) => ANCHO_LETRA * tamano * texto.length);
+    const total = anchos.reduce((a, b) => a + b, 0) + (fila.length > 1 ? SEPARACION_ESPECIFICOS : 0);
+    let x = 100 - total / 2;
+    fila.forEach((texto, i) => {
+      posiciones.push({ x: x + anchos[i] / 2, y, texto });
+      x += anchos[i] + SEPARACION_ESPECIFICOS;
+    });
+  });
+  return { tamano, posiciones };
+}
+
+function textoEspecificos(especiales) {
+  const { tamano, posiciones } = disposicionEspecificos(especiales);
+  return posiciones.map((p, i) => (
+    <text
+      key={`${p.texto}-${i}`}
+      x={p.x.toFixed(1)}
+      y={p.y.toFixed(1)}
+      textAnchor="middle"
+      fontSize={tamano.toFixed(1)}
+      fontWeight="700"
+      fill="#111"
+    >
+      {p.texto}
+    </text>
+  ));
+}
+
 export function RomboSVG({ valores }) {
   const especificos = valores.especial
     .map((id) => ABREVIATURA_ESPECIFICA[id])
@@ -112,20 +186,8 @@ export function RomboSVG({ valores }) {
     <svg viewBox="0 0 200 200" width="220" height="220" role="img" aria-label="Rombo de seguridad">
       {/* Cuadrante de riesgo específico (blanco, abajo) */}
       <polygon points={rombo(100, 150)} fill="#fff" stroke="#111" strokeWidth="3" />
-      {/* Riesgos específicos en cuadrícula de 2 columnas (hasta 8) */}
-      {especificos.map((t, i) => (
-        <text
-          key={t}
-          x={i % 2 === 0 ? 88 : 112}
-          y={132 + Math.floor(i / 2) * 11}
-          textAnchor="middle"
-          fontSize="9"
-          fontWeight="700"
-          fill="#111"
-        >
-          {t}
-        </text>
-      ))}
+      {/* Riesgos específicos: la letra se ajusta según la cantidad */}
+      {textoEspecificos(especificos)}
 
       {cuadrantes.map((c) => (
         <g key={c.id}>

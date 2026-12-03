@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import Sidebar from "./Sidebar";
 import { useNavigate, Navigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 import { useAuthContext } from "../context/AuthContext";
 import apiProtected from "../utils/ApiManager";
 import { mensajeDeErrorApi } from "../utils/mensajeDeErrorApi";
@@ -9,8 +10,7 @@ import { mensajeDeErrorApi } from "../utils/mensajeDeErrorApi";
 export default function Perfil() {
   const navigate = useNavigate();
   const [recordarSesion, setRecordarSesion] = useState(false);
-  const [confirmarEliminar, setConfirmarEliminar] = useState(false);
-  
+
   const { iniciadaSesion, logoutUser } = useAuthContext();
 
   // Los hooks van antes del return condicional para no romper las reglas de React
@@ -44,10 +44,39 @@ export default function Perfil() {
   };
 
   const handleEliminarCuenta = async () => {
-    if (!confirmarEliminar) {
-      setConfirmarEliminar(true);
+    const { isConfirmed } = await Swal.fire({
+      title: "¿Eliminar tu cuenta?",
+      text: "Se eliminarán tu cuenta y todas tus etiquetas. Esta acción no se puede revertir.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Sí, eliminar",
+      cancelButtonText: "Cancelar",
+      confirmButtonColor: "#dc3545",
+      cancelButtonColor: "#6c757d",
+      reverseButtons: true,
+    });
+    if (!isConfirmed) return;
+
+    try {
+      await apiProtected.delete("eliminar-cuenta/");
+    } catch (error) {
+      Swal.fire({
+        title: "No se pudo eliminar la cuenta",
+        text: mensajeDeErrorApi(error),
+        icon: "error",
+      });
       return;
     }
+
+    // La cuenta ya no existe: se cierra la sesión local y se regresa al login
+    await Swal.fire({
+      title: "Cuenta eliminada",
+      text: "Tu cuenta fue eliminada correctamente.",
+      icon: "success",
+      confirmButtonColor: "#198754",
+    });
+    await logoutUser();
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -76,18 +105,8 @@ export default function Perfil() {
             className="btn-eliminar"
             onClick={handleEliminarCuenta}
           >
-            {confirmarEliminar ? "Confirmar eliminación" : "Eliminar cuenta"}
+            Eliminar cuenta
           </button>
-
-          {confirmarEliminar && (
-            <button
-              type="button"
-              className="btn-cancelar"
-              onClick={() => setConfirmarEliminar(false)}
-            >
-              Cancelar
-            </button>
-          )}
 
           <div className="card-adver">
             Esta acción no se puede revertir, se eliminarán todas las etiquetas
