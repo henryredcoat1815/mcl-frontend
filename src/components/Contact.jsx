@@ -1,13 +1,16 @@
 import React, { useState } from "react";
 import { toast } from "react-toastify";
+import { apiPublic } from "../utils/ApiManager";
+import { mensajeDeErrorApi } from "../utils/mensajeDeErrorApi";
 
 export default function Contact() {
   const [nombre, setNombre] = useState("");
   const [correo, setCorreo] = useState("");
   const [asunto, setAsunto] = useState("");
   const [mensaje, setMensaje] = useState("");
+  const [enviando, setEnviando] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const payload = {
@@ -17,13 +20,22 @@ export default function Contact() {
       mensaje: mensaje.trim(),
     };
 
-    //Pendiente a realizar la conexión
-    console.log("Datos de contacto listos para backend:", payload);
-    toast.success("Mensaje registrado. Pronto conectaremos el envío por correo.");
-    setNombre("");
-    setCorreo("");
-    setAsunto("");
-    setMensaje("");
+    setEnviando(true);
+    try {
+      await apiPublic.post("contacto/", payload);
+      toast.success("¡Tu mensaje fue enviado! Te responderemos pronto.", {
+        position: "top-right",
+        autoClose: 2000,
+      });
+      setNombre("");
+      setCorreo("");
+      setAsunto("");
+      setMensaje("");
+    } catch (error) {
+      toast.error(mensajeDeErrorApi(error));
+    } finally {
+      setEnviando(false);
+    }
   };
 
   return (
@@ -86,8 +98,8 @@ export default function Contact() {
             />
           </div>
 
-          <button type="submit" className="btn-success">
-            Enviar correo
+          <button type="submit" className="btn-success" disabled={enviando}>
+            {enviando ? "Enviando..." : "Enviar correo"}
           </button>
         </form>
       </div>

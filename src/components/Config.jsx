@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from "react";
 import Sidebar from "./Sidebar";
 import { useNavigate, Navigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import { useAuthContext } from "../context/AuthContext";
+import apiProtected from "../utils/ApiManager";
+import { mensajeDeErrorApi } from "../utils/mensajeDeErrorApi";
 
 export default function Perfil() {
   const navigate = useNavigate();
@@ -20,17 +23,24 @@ export default function Perfil() {
     return <Navigate to="/login" replace />;
   }
 
-  const handleCerrarSesion = async () => {
-    await logoutUser();
-    navigate("/login");
-  };
-
-  const handleRecordarSesion = (e) => {
+  const handleRecordarSesion = async (e) => {
     const checked = e.target.checked;
+    const anterior = recordarSesion;
     setRecordarSesion(checked);
-    localStorage.setItem("recordarSesion", String(checked));
 
-    // console.log("Recordar sesión:", checked);
+    try {
+      // Cambia la duración de la sesión actual en el servidor (1 hora o 7 días)
+      await apiProtected.post("cambiar-duracion-sesion", { remember: checked });
+      localStorage.setItem("recordarSesion", String(checked));
+      toast.success(checked ? "La sesión durará 7 días." : "La sesión durará 1 hora.", {
+        position: "top-right",
+        autoClose: 2000,
+      });
+    } catch (error) {
+      // Si el servidor no aceptó el cambio, se regresa el interruptor
+      setRecordarSesion(anterior);
+      toast.error(mensajeDeErrorApi(error));
+    }
   };
 
   const handleEliminarCuenta = async () => {

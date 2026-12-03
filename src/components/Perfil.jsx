@@ -1,33 +1,80 @@
-import React, { useState} from "react";
-import { useNavigate, Navigate} from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { useNavigate, Navigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import Sidebar from "./Sidebar";
-import { PasswordToggleIcon } from './PasswordToggleIcon';
+import { PasswordToggleIcon } from "./PasswordToggleIcon";
 import { useAuthContext } from "../context/AuthContext";
+import apiProtected from "../utils/ApiManager";
+import { mensajeDeErrorApi } from "../utils/mensajeDeErrorApi";
 
 export default function Perfil() {
   const navigate = useNavigate();
-  const [nombreUsuario, setNombreUsuario] = useState(() => {
-  return localStorage.getItem("usuario") || "Usuario";});
+  const [nombreUsuario, setNombreUsuario] = useState("Usuario");
+  const [correoActual, setCorreoActual] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [mensajeExito, setMensajeExito] = useState(false);
-  const { iniciadaSesion, logoutUser } = useAuthContext();
+  const [guardando, setGuardando] = useState(false);
+  const { iniciadaSesion } = useAuthContext();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    setMensajeExito(true);
-    setEmail("");
-    setPassword("");
-  };
+  // Carga los datos reales del perfil desde el backend
+  useEffect(() => {
+    if (!iniciadaSesion) return;
+    apiProtected
+      .get("profile/")
+      .then(({ data }) => {
+        setNombreUsuario(data.nombre || "Usuario");
+        setCorreoActual(data.correoElectronico || "");
+      })
+      .catch((error) => toast.error(mensajeDeErrorApi(error)));
+  }, [iniciadaSesion]);
 
   if (!iniciadaSesion) {
-        return <Navigate to="/login" replace />;
+    return <Navigate to="/login" replace />;
   }
 
-  const handleTogglePassword = () => {
-    setShowPassword((prev) => !prev);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setMensajeExito(false);
+
+    // Solo se envían los campos que realmente cambian
+    const payload = {};
+    const correoNuevo = email.trim();
+    if (correoNuevo && correoNuevo.toLowerCase() !== correoActual.toLowerCase()) {
+      payload.correoElectronico = correoNuevo;
+    }
+    if (password) {
+      payload.password = password;
+    }
+
+    if (Object.keys(payload).length === 0) {
+      toast.info("No hay cambios que guardar.");
+      return;
+    }
+
+    setGuardando(true);
+    try {
+      const { data } = await apiProtected.patch("profile/", payload);
+      setNombreUsuario(data.perfil.nombre || nombreUsuario);
+      setCorreoActual(data.perfil.correoElectronico || correoActual);
+      setEmail("");
+      setPassword("");
+
+      if (data.cambios.length === 0) {
+        toast.info("No hay cambios que guardar.");
+      } else {
+        setMensajeExito(true);
+        toast.success("Tus datos se han actualizado correctamente.", {
+          position: "top-right",
+          autoClose: 2000,
+        });
+      }
+    } catch (error) {
+      toast.error(mensajeDeErrorApi(error));
+    } finally {
+      setGuardando(false);
+    }
   };
 
   return (
@@ -58,14 +105,13 @@ export default function Perfil() {
 
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label>Nuevo correo electrónico</label>
+              <label>Correo electrónico</label>
 
               <input
                 type="email"
-                placeholder="Ingrese su nuevo correo"
+                placeholder={correoActual || "Ingrese su nuevo correo"}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                required
               />
             </div>
 
@@ -75,25 +121,25 @@ export default function Perfil() {
               <div className="password-input-wrapper">
                 <input
                   type={showPassword ? "text" : "password"}
-                  placeholder="Ingrese su nueva contraseña"
+                  placeholder="Déjalo vacío para no cambiarla"
                   value={password}
+                  minLength={8}
                   onChange={(e) => setPassword(e.target.value)}
-                  required
                 />
 
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                  aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
                   className="password-toggle-btn"
                 >
-                  {showPassword ? "Ocultar" : "Mostrar"}
+                  <PasswordToggleIcon visible={showPassword} />
                 </button>
               </div>
             </div>
 
-            <button type="submit" className="btn-success">
-              Guardar cambios
+            <button type="submit" className="btn-success" disabled={guardando}>
+              {guardando ? "Guardando..." : "Guardar cambios"}
             </button>
 
             {mensajeExito && (
