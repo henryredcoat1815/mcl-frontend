@@ -1,6 +1,9 @@
 import axios from "axios";
-//const API_URL = "Enlace de producción";
-const API_URL = "http://127.0.0.1:8000/api/";
+// URL del backend según el modo de Vite: .env.development (npm run dev) o .env.production (npm run build)
+const API_URL = import.meta.env.VITE_API_URL;
+if (!API_URL) {
+  throw new Error("Falta VITE_API_URL: revisa el archivo .env del modo en el que estás corriendo la app.");
+}
 
 const createSilentAxios = () => {
   const instance = axios.create({
