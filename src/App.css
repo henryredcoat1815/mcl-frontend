@@ -706,7 +706,9 @@ button{
   box-shadow: 0 0 0 3px rgba(66, 92, 56, 0.15);
 }
 
+/* .auth-wrapped centra sus hijos: aquí se fuerza el ancho completo de la lista y de cada tarjeta */
 .cards-container {
+  align-self: stretch;
   width: 100%;
   max-width: 980px;
   display: flex;
@@ -716,15 +718,22 @@ button{
 }
 
 .etiqueta-card {
-  width: 100;
+  box-sizing: border-box;
+  width: 100%;
   background-color: #ffffff;
   border: 1px solid #d1d5db;
   border-radius: 6px;
   padding: 20px 30px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .etiqueta-card {
+    padding: 16px;
+  }
 }
 
 .etiqueta-title {
