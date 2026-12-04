@@ -1861,16 +1861,6 @@ button{
 
 
 /* Ajustes responsivos móvil */
-html,
-body,
-#root,
-.app-layout,
-.main-content {
-  max-width: 100%;
-  overflow-x: hidden;
-  box-sizing: border-box;
-}
-
 @media (max-width: 768px) {
   .navbar {
     padding: 12px 14px;
@@ -1961,36 +1951,38 @@ body,
   .auth-card-perfil .contend-image-icon {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    justify-content: space-between;
+    gap: 12px;
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
   }
 
   .auth-card-perfil .contend-image-icon h3 {
-    margin: 0;
     flex: 1 1 auto;
     min-width: 0;
+    margin: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .contend-image-icon .image-icon {
-    margin-left: 0;
-    padding: 8px;
-    flex-shrink: 0;
+  .auth-card-perfil .contend-image-icon .image-icon {
+    flex: 0 0 46px;
     width: 46px;
     height: 46px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-sizing: border-box;
+    border-radius: 50%;
+    background-color: #16a34a;
   }
 
-  .contend-image-icon .image-icon svg {
+  .auth-card-perfil .contend-image-icon .image-icon svg {
     width: 26px;
     height: 26px;
   }
