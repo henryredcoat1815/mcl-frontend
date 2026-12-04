@@ -1936,6 +1936,11 @@ body,
     white-space: nowrap;
   }
 
+  .auth-card {
+    padding: 24px 16px;
+    max-width: 100%;
+  }
+
   .auth-wrappedr {
     flex-direction: column;
     align-items: stretch;
@@ -1945,7 +1950,7 @@ body,
     box-sizing: border-box;
   }
 
-  .auth-card-perfil {
+  .auth-wrappedr .auth-card-perfil {
     width: 100%;
     max-width: 100%;
     padding: 18px 14px;
@@ -1953,7 +1958,7 @@ body,
     box-sizing: border-box;
   }
 
-  .contend-image-icon {
+  .auth-card-perfil .contend-image-icon {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -1964,7 +1969,7 @@ body,
     box-sizing: border-box;
   }
 
-  .contend-image-icon h3 {
+  .auth-card-perfil .contend-image-icon h3 {
     margin: 0;
     flex: 1 1 auto;
     min-width: 0;
@@ -1973,8 +1978,8 @@ body,
     white-space: nowrap;
   }
 
-  .image-icon {
-    margin-left: 0 !important;
+  .contend-image-icon .image-icon {
+    margin-left: 0;
     padding: 8px;
     flex-shrink: 0;
     width: 46px;
@@ -1985,7 +1990,7 @@ body,
     box-sizing: border-box;
   }
 
-  .image-icon svg {
+  .contend-image-icon .image-icon svg {
     width: 26px;
     height: 26px;
   }
@@ -1998,6 +2003,10 @@ body,
   .config-sesion {
     margin-top: 0;
     padding: 24px 14px;
+  }
+
+  .config-sesion h2 {
+    font-size: 24px;
   }
 
   .recordar-sesion {
@@ -2013,7 +2022,46 @@ body,
     max-width: 100%;
   }
 
+  .element-content {
+    padding: 20px 14px;
+  }
+
+  .element-content input:not([type="checkbox"]),
+  .element-content select {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+  }
+
+  .concentracion,
+  .selector,
+  .selectorM {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .etiqueta-card {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 14px;
+  }
+
   .print-page-container {
     padding: 16px 12px 32px;
+  }
+
+  .pdf-preview-frame {
+    height: 460px;
+  }
+
+  .contact-wrapper,
+  .legal-page-wrapper {
+    padding: 20px 12px 40px;
+  }
+
+  .contact-card,
+  .legal-card {
+    padding: 20px 16px;
   }
 }
