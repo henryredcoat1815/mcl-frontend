@@ -86,11 +86,11 @@ export default function Perfil() {
           <div className="contend-image-icon">
             <h3>Hola, {nombreUsuario}</h3>
 
-            <div className="image-icon">
+            <div className="perfil-avatar">
               <svg
                 viewBox="0 0 24 24"
-                width="45"
-                height="45"
+                width="26"
+                height="26"
                 stroke="currentColor"
                 strokeWidth="2"
                 fill="none"

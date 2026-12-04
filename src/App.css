@@ -1968,9 +1968,10 @@ button{
     white-space: nowrap;
   }
 
-  .auth-card-perfil .contend-image-icon .image-icon {
+  .perfil-avatar {
     flex: 0 0 46px;
     width: 46px;
+    min-width: 46px;
     height: 46px;
     margin: 0;
     padding: 0;
@@ -1980,9 +1981,10 @@ button{
     justify-content: center;
     border-radius: 50%;
     background-color: #16a34a;
+    color: #111827;
   }
 
-  .auth-card-perfil .contend-image-icon .image-icon svg {
+  .perfil-avatar svg {
     width: 26px;
     height: 26px;
   }
