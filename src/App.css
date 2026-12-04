@@ -1949,6 +1949,8 @@ body,
     width: 100%;
     max-width: 100%;
     padding: 18px 14px;
+    overflow: hidden;
+    box-sizing: border-box;
   }
 
   .contend-image-icon {
@@ -1957,26 +1959,35 @@ body,
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 14px;
     width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 
   .contend-image-icon h3 {
     margin: 0;
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
-    overflow-wrap: anywhere;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .image-icon {
-    margin-left: 0;
+    margin-left: 0 !important;
     padding: 8px;
     flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
   }
 
   .image-icon svg {
-    width: 32px;
-    height: 32px;
+    width: 26px;
+    height: 26px;
   }
 
   .password-input-wrapper input {
