@@ -1419,7 +1419,7 @@ button{
   border: 1px solid #d1d5db;
   border-radius: 8px;
   box-sizing: border-box;
-  color: #ffffffff;
+  color: #ffffff;
 }
 
 .config-hint {
@@ -1857,4 +1857,123 @@ button{
   color: #166534;
   font-weight: 600;
   text-decoration: underline;
+}
+
+/* Ajustes responsivos */
+@media (max-width: 768px) {
+
+  .navbar {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .nav-logo {
+    height: 44px;
+  }
+
+  .nav-links {
+    gap: 14px;
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+
+  .footer {
+    padding: 20px 16px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 14px 20px;
+  }
+
+  .main-content {
+    padding: 20px 12px;
+  }
+
+  .page-with-sidebar,
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .sidebar-container,
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #d1d5db;
+    padding-top: 8px;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar-btn {
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .auth-wrappedr {
+    flex-direction: column;
+    align-items: center;
+    max-height: none;
+    padding: 16px 12px;
+  }
+
+  .auth-card-perfil {
+    padding: 20px 16px;
+    max-width: 100%;
+  }
+
+  .contend-image-icon {
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .image-icon {
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+
+  .btn-perfil {
+    position: static;
+    width: 100%;
+    margin-top: 12px;
+    justify-content: flex-end;
+  }
+
+  .btn-perfil button {
+    width: auto;
+    margin: 0;
+  }
+
+  .password-input-wrapper input {
+    padding-right: 42px;
+    font-size: 13px;
+  }
+
+  .config-sesion {
+    margin-top: 0;
+    padding: 24px 16px;
+  }
+
+  .recordar-sesion {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .recordar-sesion label {
+    font-size: 16px;
+  }
+
+  .print-page-container {
+    padding: 16px 12px 32px;
+  }
 }
