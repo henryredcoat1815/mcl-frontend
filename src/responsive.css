@@ -239,11 +239,18 @@ body {
     width: 100%;
   }
 
- /* ---------- Perfil: encabezado con avatar ---------- */
+  /* ---------- Contenedor de Perfil en móvil ---------- */
+  .auth-wrapped,
+  .auth-wrappedr {
+    padding: 24px 16px;
+  }
+
+  /* ---------- Perfil: encabezado con avatar ---------- */
   .auth-card-perfil {
+    width: 100%;
     max-width: 100%;
+    padding: 22px 18px;
     box-sizing: border-box;
-    overflow: hidden;
   }
 
   .auth-card-perfil .contend-image-icon {
@@ -254,7 +261,7 @@ body {
     gap: 12px;
     width: 100%;
     min-width: 0;
-    box-sizing: border-box;
+    margin-bottom: 18px;
   }
 
   .auth-card-perfil .contend-image-icon h3 {
@@ -267,13 +274,12 @@ body {
   }
 
   .auth-card-perfil .perfil-avatar {
-    flex: 0 0 46px;
-    width: 46px;
-    min-width: 46px;
-    height: 46px;
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -282,10 +288,6 @@ body {
     color: #111827;
   }
 
-  .auth-card-perfil .perfil-avatar svg {
-    width: 26px;
-    height: 26px;
-  }
   
   /* ---------- Vista previa / impresión ---------- */
   .print-page-container {

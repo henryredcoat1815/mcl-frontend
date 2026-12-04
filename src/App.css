@@ -1114,15 +1114,13 @@ button{
   background: #ffffff;
   flex: 1;
   min-width: 0;
-  max-height: 100vh;
   width: auto;
   display: flex;
   flex-direction: row;
-  align-items:self-start;
-  justify-content:center;
+  align-items: flex-start;
+  justify-content: center;
   padding: 32px 24px;
 }
-
 .image-icon{
   border-radius: 50%;
   border: 1px solid #e5e7eb;
@@ -1134,7 +1132,28 @@ button{
 .contend-image-icon{
   display: flex;
   flex-direction: row;
-  text-align: left;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.contend-image-icon h3 {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.perfil-avatar {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #e5e7eb;
+  background-color: #16a34a;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .card{
   width: 100%;
@@ -1419,7 +1438,8 @@ button{
   border: 1px solid #d1d5db;
   border-radius: 8px;
   box-sizing: border-box;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #111827;
 }
 
 .config-hint {
