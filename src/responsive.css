@@ -239,6 +239,54 @@ body {
     width: 100%;
   }
 
+ /* ---------- Perfil: encabezado con avatar ---------- */
+  .auth-card-perfil {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .auth-card-perfil .contend-image-icon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .auth-card-perfil .contend-image-icon h3 {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .auth-card-perfil .perfil-avatar {
+    flex: 0 0 46px;
+    width: 46px;
+    min-width: 46px;
+    height: 46px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #16a34a;
+    color: #111827;
+  }
+
+  .auth-card-perfil .perfil-avatar svg {
+    width: 26px;
+    height: 26px;
+  }
+  
   /* ---------- Vista previa / impresión ---------- */
   .print-page-container {
     padding: 16px;
